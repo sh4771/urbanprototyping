@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>PassItOn — What the research tells us</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Lora:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #F7F5F0;
+      --card: #FFFFFF;
+      --text: #1C1C1A;
+      --border: rgba(28, 28, 26, 0.22);
+      --muted: rgba(28, 28, 26, 0.58);
+      --sage: #8A9689;
+      --sage-soft: rgba(138, 150, 137, 0.35);
+      --warm-gray: #9E9890;
+      --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+      --font-serif: "Lora", Georgia, serif;
+      --radius-card: 16px;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-serif);
+      font-size: 15px;
+      font-weight: 400;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .page {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 3.5rem 1.5rem 5rem;
+    }
+
+    header {
+      margin-bottom: 4rem;
+      padding-bottom: 2.5rem;
+      border-bottom: 0.5px solid var(--border);
+    }
+
+    .eyebrow {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--sage);
+      margin: 0 0 0.65rem;
+    }
+
+    h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(1.85rem, 4.2vw, 2.4rem);
+      font-weight: 500;
+      letter-spacing: -0.02em;
+      line-height: 1.18;
+      margin: 0 0 1rem;
+    }
+
+    .lede {
+      max-width: 40rem;
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.65;
+      margin: 0 0 1.25rem;
+    }
+
+    .meta-line {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--warm-gray);
+      letter-spacing: 0.02em;
+      margin: 0;
+    }
+
+    section {
+      margin-bottom: 4.5rem;
+    }
+
+    section:last-of-type {
+      margin-bottom: 0;
+    }
+
+    .section-num {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--warm-gray);
+      margin: 0 0 1rem;
+    }
+
+    h2 {
+      font-family: var(--font-serif);
+      font-size: clamp(1.35rem, 2.5vw, 1.55rem);
+      font-weight: 500;
+      letter-spacing: -0.02em;
+      line-height: 1.25;
+      margin: 0 0 2rem;
+      max-width: 28rem;
+    }
+
+    .section-intro {
+      font-family: var(--font-serif);
+      font-size: 15px;
+      color: var(--muted);
+      line-height: 1.65;
+      max-width: 38rem;
+      margin: -1rem 0 2.25rem;
+    }
+
+    /* Affinity clusters */
+    .affinity-grid {
+      display: grid;
+      gap: 1.5rem;
+    }
+
+    @media (min-width: 880px) {
+      .affinity-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 1.5rem;
+      }
+    }
+
+    .cluster-card {
+      border: 0.5px solid var(--border);
+      border-radius: var(--radius-card);
+      padding: 1.85rem 1.65rem;
+      background: var(--card);
+    }
+
+    .cluster-title {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      line-height: 1.35;
+      margin: 0 0 1.35rem;
+      padding-bottom: 1rem;
+      border-bottom: 0.5px solid var(--sage-soft);
+      color: var(--text);
+    }
+
+    .cluster-list {
+      margin: 0;
+      padding-left: 1.15rem;
+      color: var(--muted);
+      font-family: var(--font-serif);
+      font-size: 14px;
+      line-height: 1.65;
+    }
+
+    .cluster-list li {
+      margin-bottom: 0.55rem;
+    }
+
+    .cluster-list li:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Personas */
+    .persona-grid {
+      display: grid;
+      gap: 1.5rem;
+    }
+
+    @media (min-width: 700px) {
+      .persona-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .persona-card {
+      border: 0.5px solid var(--border);
+      border-radius: var(--radius-card);
+      padding: 1.85rem 1.65rem;
+      background: var(--card);
+      display: flex;
+      flex-direction: column;
+      min-height: 100%;
+    }
+
+    .persona-header {
+      margin-bottom: 1rem;
+      padding-bottom: 1rem;
+      border-bottom: 0.5px solid var(--sage-soft);
+    }
+
+    .persona-name {
+      font-family: var(--font-serif);
+      font-size: 1.2rem;
+      font-weight: 500;
+      margin: 0 0 0.35rem;
+    }
+
+    .persona-meta {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--muted);
+      margin: 0 0 0.5rem;
+    }
+
+    .persona-archetype {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--sage);
+      margin: 0;
+    }
+
+    blockquote.persona-quote {
+      font-family: var(--font-serif);
+      font-size: 1.02rem;
+      font-style: italic;
+      font-weight: 400;
+      line-height: 1.55;
+      margin: 0 0 1.35rem;
+      padding: 0;
+      border: none;
+      color: var(--text);
+    }
+
+    .persona-field {
+      margin-bottom: 1.1rem;
+    }
+
+    .persona-field:last-child {
+      margin-bottom: 0;
+    }
+
+    .persona-label {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.11em;
+      text-transform: uppercase;
+      color: var(--warm-gray);
+      margin: 0 0 0.4rem;
+    }
+
+    .persona-copy {
+      font-family: var(--font-serif);
+      font-size: 14px;
+      line-height: 1.58;
+      color: var(--muted);
+      margin: 0;
+    }
+
+    /* User flows — pills */
+    .flows-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 2.75rem;
+    }
+
+    .flow-block h3 {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--sage);
+      margin: 0 0 1rem;
+    }
+
+    .flow-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem 0.35rem;
+    }
+
+    .flow-pill {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 500;
+      line-height: 1.35;
+      padding: 0.55rem 1rem;
+      border: 0.5px solid var(--border);
+      border-radius: 999px;
+      background: var(--card);
+      color: var(--text);
+      white-space: nowrap;
+      max-width: 100%;
+    }
+
+    .flow-pill--wide {
+      white-space: normal;
+      text-align: center;
+      max-width: 220px;
+    }
+
+    .flow-arrow {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--sage);
+      flex-shrink: 0;
+      user-select: none;
+      padding: 0 0.15rem;
+    }
+
+    footer {
+      margin-top: 3.5rem;
+      padding-top: 1.75rem;
+      border-top: 0.5px solid var(--border);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--warm-gray);
+      letter-spacing: 0.04em;
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header>
+      <p class="eyebrow">PassItOn</p>
+      <h1>Secondhand that rewards every hand it passes through</h1>
+      <p class="lede">
+        PassItOn is a blockchain-inspired secondhand clothing app: each garment carries an NFC chip.
+        Scan it to open a living page — full chain of custody, every owner, place, and memory left behind.
+        We flip “new = good”: more owners, more stories, more value.
+      </p>
+      <p class="meta-line">Research: 50 Gen Z users surveyed, ages 19–26 · Wardrobes, habits, and what makes a garment worth keeping.</p>
+    </header>
+
+    <section aria-labelledby="affinity-heading">
+      <p class="section-num">01</p>
+      <h2 id="affinity-heading">What the research tells us</h2>
+      <p class="section-intro">
+        Survey themes cluster into three tensions — buying faster than wearing, guilt without a clear next step,
+        and resale tools that don’t match how people feel about their clothes.
+      </p>
+      <div class="affinity-grid">
+        <article class="cluster-card">
+          <h3 class="cluster-title">I buy too much and I know it</h3>
+          <ul class="cluster-list">
+            <li>75% of wardrobes are fast fashion</li>
+            <li>61% buy to keep up with trends</li>
+            <li>59% influenced by social media</li>
+            <li>Trend cycles move faster than wear cycles</li>
+          </ul>
+        </article>
+        <article class="cluster-card">
+          <h3 class="cluster-title">I feel guilty but don't know what to do</h3>
+          <ul class="cluster-list">
+            <li>63% store unused clothes at home</li>
+            <li>Donating feels uncertain — no visible impact</li>
+            <li>Discarding feels irresponsible</li>
+            <li>No feedback loop for sustainable behavior</li>
+          </ul>
+        </article>
+        <article class="cluster-card">
+          <h3 class="cluster-title">Reselling is too much work</h3>
+          <ul class="cluster-list">
+            <li>35% sell clothes but the process is tedious</li>
+            <li>No pricing guidance</li>
+            <li>Listing items one-by-one creates friction</li>
+            <li>No emotional reward for passing things on</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section aria-labelledby="personas-heading">
+      <p class="section-num">02</p>
+      <h2 id="personas-heading">User personas</h2>
+      <p class="section-intro">
+        Every action in PassItOn should extend a garment’s life in a way people can see and feel —
+        visible, rewarding, and human.
+      </p>
+      <div class="persona-grid">
+        <article class="persona-card">
+          <div class="persona-header">
+            <h3 class="persona-name">Maya</h3>
+            <p class="persona-meta">20 · Boston</p>
+            <p class="persona-archetype">The trend rotator</p>
+          </div>
+          <blockquote class="persona-quote">“I want to stay stylish without the guilt.”</blockquote>
+          <div class="persona-field">
+            <p class="persona-label">Goals</p>
+            <p class="persona-copy">Refresh wardrobe guilt-free; feel like buying secondhand is better than buying new.</p>
+          </div>
+          <div class="persona-field">
+            <p class="persona-label">Needs</p>
+            <p class="persona-copy">Occasion-based browse, “most loved” sorting, easy checkout.</p>
+          </div>
+          <div class="persona-field">
+            <p class="persona-label">Expectations</p>
+            <p class="persona-copy">Every purchase should feel like an act of care — buying here feels <em>better</em> than buying new.</p>
+          </div>
+        </article>
+
+        <article class="persona-card">
+          <div class="persona-header">
+            <h3 class="persona-name">Julie</h3>
+            <p class="persona-meta">26 · Atlanta</p>
+            <p class="persona-archetype">The impact seeker</p>
+          </div>
+          <blockquote class="persona-quote">“Show me that what I do actually matters.”</blockquote>
+          <div class="persona-field">
+            <p class="persona-label">Goals</p>
+            <p class="persona-copy">See real environmental impact, earn recognition, feel rewarded for sustainable behavior.</p>
+          </div>
+          <div class="persona-field">
+            <p class="persona-label">Needs</p>
+            <p class="persona-copy">ReLeaf points after every action, carbon footprint saved displayed, achievement badges.</p>
+          </div>
+          <div class="persona-field">
+            <p class="persona-label">Expectations</p>
+            <p class="persona-copy">The more she participates, the more the app reflects her values. Passing on = leveling up.</p>
+          </div>
+        </article>
+
+        <article class="persona-card">
+          <div class="persona-header">
+            <h3 class="persona-name">Yuna</h3>
+            <p class="persona-meta">22 · New York</p>
+            <p class="persona-archetype">The memory keeper</p>
+          </div>
+          <blockquote class="persona-quote">“This shirt has been through everything with me.”</blockquote>
+          <div class="persona-field">
+            <p class="persona-label">Goals</p>
+            <p class="persona-copy">Honor the garment’s history; feel connected to previous owners.</p>
+          </div>
+          <div class="persona-field">
+            <p class="persona-label">Needs</p>
+            <p class="persona-copy">Ownership timeline, memory note field, emotional framing of the transfer moment.</p>
+          </div>
+          <div class="persona-field">
+            <p class="persona-label">Expectations</p>
+            <p class="persona-copy">Passing something on should feel like handing it forward — not throwing it away.</p>
+          </div>
+        </article>
+
+        <article class="persona-card">
+          <div class="persona-header">
+            <h3 class="persona-name">Daniel</h3>
+            <p class="persona-meta">24 · New York</p>
+            <p class="persona-archetype">The reluctant holder</p>
+          </div>
+          <blockquote class="persona-quote">“Someone gave this to me. I don't know what to do.”</blockquote>
+          <div class="persona-field">
+            <p class="persona-label">Goals</p>
+            <p class="persona-copy">Understand the garment’s value; make a decision without pressure.</p>
+          </div>
+          <div class="persona-field">
+            <p class="persona-label">Needs</p>
+            <p class="persona-copy">NFC scan → instant history, low-friction pass-on flow, clear delivery guidance.</p>
+          </div>
+          <div class="persona-field">
+            <p class="persona-label">Expectations</p>
+            <p class="persona-copy">Passing things on should feel like the obvious and rewarding choice — not a chore.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section aria-labelledby="flows-heading">
+      <p class="section-num">03</p>
+      <h2 id="flows-heading">User flows</h2>
+      <p class="section-intro">
+        Step chains mirror how each persona experiences impact — from browse to confirmation, the product
+        should make “life extended” legible at every beat.
+      </p>
+      <div class="flows-stack">
+        <div class="flow-block">
+          <h3>Maya — buying secondhand</h3>
+          <div class="flow-row" role="list">
+            <span class="flow-pill" role="listitem">Browse by occasion</span>
+            <span class="flow-arrow" aria-hidden="true">→</span>
+            <span class="flow-pill" role="listitem">Filter “most loved”</span>
+            <span class="flow-arrow" aria-hidden="true">→</span>
+            <span class="flow-pill" role="listitem">View item history</span>
+            <span class="flow-arrow" aria-hidden="true">→</span>
+            <span class="flow-pill flow-pill--wide" role="listitem">Feels good about buying</span>
+            <span class="flow-arrow" aria-hidden="true">→</span>
+            <span class="flow-pill" role="listitem">Purchases</span>
+            <span class="flow-arrow" aria-hidden="true">→</span>
+            <span class="flow-pill" role="listitem">ReLeaf points awarded</span>
+            <span class="flow-arrow" aria-hidden="true">→</span>
+            <span class="flow-pill flow-pill--wide" role="listitem">“You just extended this garment's life”</span>
+          </div>
+        </div>
+
+        <div class="flow-block">
+          <h3>Julie — passing on an item</h3>
+          <div class="flow-row" role="list">
+            <span class="flow-pill" role="listitem">Lists item</span>
+            <span class="flow-arrow" aria-hidden="true">→</span>
+            <span class="flow-pill" role="listitem">Item sold</span>
+            <span class="flow-arrow" aria-hidden="true">→</span>
+            <span class="flow-pill" role="listitem">Delivery instructions</span>
+            <span class="flow-arrow" aria-hidden="true">→</span>
+            <span class="flow-pill" role="listitem">ReLeaf points awarded</span>
+            <span class="flow-arrow" aria-hidden="true">→</span>
+            <span class="flow-pill" role="listitem">Carbon saved displayed</span>
+            <span class="flow-arrow" aria-hidden="true">→</span>
+            <span class="flow-pill" role="listitem">Achievement unlocked</span>
+            <span class="flow-arrow" aria-hidden="true">→</span>
+            <span class="flow-pill" role="listitem">Profile updates</span>
+          </div>
+        </div>
+
+        <div class="flow-block">
+          <h3>Yuna — adding her memory</h3>
+          <div class="flow-row" role="list">
+            <span class="flow-pill" role="listitem">Scans NFC tag</span>
+            <span class="flow-arrow" aria-hidden="true">→</span>
+            <span class="flow-pill" role="listitem">Reads custody timeline</span>
+            <span class="flow-arrow" aria-hidden="true">→</span>
+            <span class="flow-pill" role="listitem">Writes memory note</span>
+            <span class="flow-arrow" aria-hidden="true">→</span>
+            <span class="flow-pill" role="listitem">Selects transfer type</span>
+            <span class="flow-arrow" aria-hidden="true">→</span>
+            <span class="flow-pill" role="listitem">Submits</span>
+            <span class="flow-arrow" aria-hidden="true">→</span>
+            <span class="flow-pill flow-pill--wide" role="listitem">“Your story is now part of this garment”</span>
+          </div>
+        </div>
+
+        <div class="flow-block">
+          <h3>Daniel — deciding what to do</h3>
+          <div class="flow-row" role="list">
+            <span class="flow-pill" role="listitem">Scans NFC</span>
+            <span class="flow-arrow" aria-hidden="true">→</span>
+            <span class="flow-pill" role="listitem">Reads chain</span>
+            <span class="flow-arrow" aria-hidden="true">→</span>
+            <span class="flow-pill flow-pill--wide" role="listitem">Sees previous owners' stories</span>
+            <span class="flow-arrow" aria-hidden="true">→</span>
+            <span class="flow-pill" role="listitem">Adds his entry</span>
+            <span class="flow-arrow" aria-hidden="true">→</span>
+            <span class="flow-pill" role="listitem">Passes it on</span>
+            <span class="flow-arrow" aria-hidden="true">→</span>
+            <span class="flow-pill flow-pill--wide" role="listitem">Chain extended confirmation</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      PassItOn · Research synthesis · Home · My Items · The Chain · My Account
+    </footer>
+  </div>
+</body>
+</html>
